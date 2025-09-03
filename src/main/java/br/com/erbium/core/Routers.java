@@ -66,55 +66,81 @@ public final class Routers {
         log(LogType.UDEF, item, message);
     }
 
-    public void console(Object message) {
-        log(LogType.UDEF, LogItem.MESSAGE, message, TargetOutput.CONSOLE);
+    public void console(String message) {
+        forceRouteToAll(LogType.UDEF, LogItem.MESSAGE, message, TargetOutput.CONSOLE);
     }
 
     public void console(LogType level, String message) {
-        log(level, LogItem.MESSAGE, message, TargetOutput.CONSOLE);
+        forceRouteToAll(level, LogItem.MESSAGE, message, TargetOutput.CONSOLE);
     }
 
     public void console(LogItem item, String message) {
-        log(LogType.UDEF, item, message, TargetOutput.CONSOLE);
+        forceRouteToAll(LogType.UDEF, item, message, TargetOutput.CONSOLE);
     }
 
-    public void report(Object message) {
-        log(LogType.UDEF, LogItem.MESSAGE, message, TargetOutput.REPORT);
+    public void console(LogType logType, LogItem item, String message) {
+        forceRouteToAll(logType, item, message, TargetOutput.CONSOLE);
+    }
+
+    public void report(String message) {
+        forceRouteToAll(LogType.UDEF, LogItem.MESSAGE, message, TargetOutput.REPORT);
     }
 
     public void report(LogType level, String message) {
-        log(level, LogItem.MESSAGE, message, TargetOutput.REPORT);
+        forceRouteToAll(level, LogItem.MESSAGE, message, TargetOutput.REPORT);
     }
 
     public void report(LogItem item, String message) {
-        log(LogType.UDEF, item, message, TargetOutput.REPORT);
+        forceRouteToAll(LogType.UDEF, item, message, TargetOutput.REPORT);
     }
 
-    public void all(Object message) {
-        log(LogType.UDEF, LogItem.MESSAGE, message, TargetOutput.CONSOLE_REPORT);
+    public void report(LogType logType, LogItem item, String message) {
+        forceRouteToAll(logType, item, message, TargetOutput.REPORT);
+    }
+
+    public void all(String message) {
+        forceRouteToAll(LogType.UDEF, LogItem.MESSAGE, message, TargetOutput.CONSOLE_REPORT);
     }
 
     public void all(LogType level, String message) {
-        log(level, LogItem.MESSAGE, message, TargetOutput.CONSOLE_REPORT);
+        forceRouteToAll(level, LogItem.MESSAGE, message, TargetOutput.CONSOLE_REPORT);
     }
 
     public void all(LogItem item, String message) {
-        log(LogType.UDEF, item, message, TargetOutput.CONSOLE_REPORT);
+        forceRouteToAll(LogType.UDEF, item, message, TargetOutput.CONSOLE_REPORT);
     }
 
-    private void routeToAll(LogType level, LogItem LogItem, String message, int destination) {
+    public void all(LogType logType, LogItem item, String message) {
+        forceRouteToAll(logType, item, message, TargetOutput.CONSOLE_REPORT);
+    }
+
+    private void routeToAll(LogType level, LogItem logItem, String message, int destination) {
         for (ReportRouter router : routers) {
 
             if (TargetOutput.includes(destination, TargetOutput.CONSOLE)) {
                 if (router.getTargetOutput() == TargetOutput.CONSOLE) {
-                    router.route(level, LogItem, message);
+                    router.route(level, logItem, message);
                 }
             }
 
             if (TargetOutput.includes(destination, TargetOutput.REPORT)) {
                 if (router.getTargetOutput() == TargetOutput.REPORT) {
-                    router.route(level, LogItem, message);
+                    router.route(level, logItem, message);
                 }
+            }
+
+        }
+    }
+
+    private void forceRouteToAll(LogType level, LogItem logItem, String message, int destination) {
+        for (ReportRouter router : routers) {
+
+            if (router.getTargetOutput() == TargetOutput.CONSOLE) {
+                router.route(level, logItem, message);
+            }
+
+            if (router.getTargetOutput() == TargetOutput.REPORT) {
+                router.route(level, logItem, message);
             }
 
         }
