@@ -23,6 +23,12 @@ public final class Routers {
         return config;
     }
 
+    public void commitAll() {
+        for (ReportRouter router : routers) {
+            router.commit();
+        }
+    }
+
     public void add(ReportRouter router) {
         routers.add(router);
     }
