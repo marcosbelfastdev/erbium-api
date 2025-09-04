@@ -135,11 +135,7 @@ public final class Routers {
     private void forceRouteToAll(LogType level, LogItem logItem, String message, int destination) {
         for (ReportRouter router : routers) {
 
-            if (router.getTargetOutput() == TargetOutput.CONSOLE) {
-                router.route(level, logItem, message);
-            }
-
-            if (router.getTargetOutput() == TargetOutput.REPORT) {
+            if (router.getTargetOutput() == destination) {
                 router.route(level, logItem, message);
             }
 
